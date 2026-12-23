@@ -1,0 +1,14 @@
+{
+  "releases": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-23",
+      "notes": "- CS Tool now shows its version and tells platform administrators when a newer release exists.\n- Optional one-click updates, with a database backup first and a return to the previous version if the new one does not start.\n- Server management: approved, verified reloads of Nginx and PHP-FPM. Off by default.",
+      "images": {
+        "api": "sha256:5d8ce09129aaac99afee8f3b9b5bd7825eac1af1df9402d1dd6b333d8c57e98f",
+        "dashboard": "sha256:a0f7846e29142f333c643c9251d97886a5c4e9cb360a2d001633aeb3e45a0b7c"
+      },
+      "compose_revision": 1
+    }
+  ]
+}
