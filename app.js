@@ -255,21 +255,36 @@ initFiles();
 initConsole();
 initStart();
 
-/* ---------------- Release list (releases.json is written by the release workflow) ---------------- */
+/* ---------------- Releases: both lists are filled by the release workflows ---------------- */
+const releaseItem = (title, body) => {
+  const li = document.createElement('li');
+  li.append(Object.assign(document.createElement('span'), { className: 'mono', textContent: title }), body);
+  return li;
+};
+const fill = (id, items) => { if (items.length) document.getElementById(id).replaceChildren(...items); };
+
 fetch('releases.json', { cache: 'no-cache' })
   .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-  .then(({ releases }) => {
-    const box = document.getElementById('releases');
-    box.querySelector('ul').replaceChildren(...releases.map((r) => {
-      const li = document.createElement('li');
-      const title = Object.assign(document.createElement('span'), { className: 'mono', textContent: `${r.version} · ${r.date}` });
-      const notes = Object.assign(document.createElement('p'), { textContent: r.notes });
-      li.append(title, notes);
-      return li;
-    }));
-    box.hidden = releases.length === 0;
-  })
-  .catch(() => {}); // the list is optional
+  .then(({ releases }) => fill('platform-releases', releases.map((r) =>
+    releaseItem(`${r.version} · ${r.date}`, Object.assign(document.createElement('p'), { textContent: r.notes })))))
+  .catch(() => { document.getElementById('platform-releases').textContent = 'The release list could not be loaded.'; });
+
+// Anonymous GitHub API; if it is unavailable the link in the page stays.
+fetch('https://api.github.com/repos/KasunRocz-Softwares/CS-TOOL-SITE/releases?per_page=10')
+  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then((list) => fill('agent-releases', list
+    .filter((r) => r.tag_name.startsWith('agent-v') && !r.draft && !r.prerelease)
+    .map((r) => {
+      const version = r.tag_name.slice('agent-v'.length);
+      const link = Object.assign(document.createElement('a'), {
+        href: `https://github.com/KasunRocz-Softwares/CS-TOOL-SITE/releases/tag/${encodeURIComponent(r.tag_name)}`,
+        textContent: 'Download and details', target: '_blank', rel: 'noopener',
+      });
+      const p = document.createElement('p');
+      p.append(link);
+      return releaseItem(`${version} · ${r.published_at.slice(0, 10)}`, p);
+    })))
+  .catch(() => {});
 initTerminal();
 
 /* ---------------- Hero globe (Three.js, loaded lazily; the page works without it) ---------------- */

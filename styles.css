@@ -347,6 +347,9 @@ main, .footer { position: relative; z-index: 2; }
   .term-body { font-size: 12px; }
 }
 
-.endpoints.releases { grid-template-columns: 1fr; }
-.releases p { white-space: pre-line; margin-top: 6px; color: var(--ink-2); font-size: 14.5px; }
 #tab-update h3.kicker { margin: 26px 0 8px; }
+.release-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
+.release-list { display: grid; gap: 12px; margin-top: 12px; }
+.release-list li { padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); }
+.release-list p { white-space: pre-line; margin-top: 8px; color: var(--ink-2); font-size: 14.5px; }
+@media (max-width: 760px) { .release-cols { grid-template-columns: 1fr; } }
