@@ -314,6 +314,11 @@ curl -fsSLO https://qulaxy.com/CS-TOOL-SITE/setup/docker-compose.yml</code></pre
           <div class="code"><button class="copy" type="button">Copy</button><pre><code>docker compose pull
 docker compose up -d</code></pre></div>
           <p class="note">If you changed <code>docker-compose.yml</code> yourself, copy your changes over from <code>docker-compose.yml.bak</code> before step 3.</p>
+          <h3 class="kicker">// Update from the dashboard</h3>
+          <p class="note">From version 1.1.0, a platform administrator can update under <b>Settings, Updates</b> with one click when a newer release exists. It backs up the database first and returns to the previous version if the new one does not start. Turn it on once: get the current compose file (step 2 above), add these lines to <code>.env</code> with a token from <code>openssl rand -hex 32</code>, then run <code>docker compose pull &amp;&amp; docker compose up -d</code>.</p>
+          <div class="code"><button class="copy" type="button">Copy</button><pre><code>COMPOSE_PROFILES=updater
+UPDATER_TOKEN=paste-the-token-here</code></pre></div>
+          <p class="note">The updater has the Docker socket, which is <b>full control of that machine</b>. Leave it off if that is not acceptable.</p>
           <h3 class="kicker">// Update the agent on monitored servers</h3>
           <p class="note">Monitored servers do not update with CS Tool. On each one, check the installed version:</p>
           <div class="code"><button class="copy" type="button">Copy</button><pre><code>dpkg -s monitor-agent | grep Version</code></pre></div>
