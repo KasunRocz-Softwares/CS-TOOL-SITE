@@ -346,3 +346,7 @@ main, .footer { position: relative; z-index: 2; }
   .tile-wide { grid-column: auto; }
   .term-body { font-size: 12px; }
 }
+
+.endpoints.releases { grid-template-columns: 1fr; }
+.releases p { white-space: pre-line; margin-top: 6px; color: var(--ink-2); font-size: 14.5px; }
+#tab-update h3.kicker { margin: 26px 0 8px; }

@@ -314,6 +314,10 @@ curl -fsSLO https://qulaxy.com/CS-TOOL-SITE/setup/docker-compose.yml</code></pre
           <div class="code"><button class="copy" type="button">Copy</button><pre><code>docker compose pull
 docker compose up -d</code></pre></div>
           <p class="note">If you changed <code>docker-compose.yml</code> yourself, copy your changes over from <code>docker-compose.yml.bak</code> before step 3. Monitored servers update separately: see the <b>Onboard a server</b> tab.</p>
+          <div id="releases" hidden>
+            <h3 class="kicker">// Releases</h3>
+            <ul class="endpoints releases"></ul>
+          </div>
         </div>
 
         <p class="warn" role="note"><b>Keep <code>.env</code> private.</b> The admin password is reset to <code>ADMIN_PASSWORD</code> every time the API starts, so change it there. Set <code>tls_verify: true</code> on every agent once you use HTTPS.</p>

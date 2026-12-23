@@ -254,6 +254,22 @@ initWorkspaces();
 initFiles();
 initConsole();
 initStart();
+
+/* ---------------- Release list (releases.json is written by the release workflow) ---------------- */
+fetch('releases.json', { cache: 'no-cache' })
+  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then(({ releases }) => {
+    const box = document.getElementById('releases');
+    box.querySelector('ul').replaceChildren(...releases.map((r) => {
+      const li = document.createElement('li');
+      const title = Object.assign(document.createElement('span'), { className: 'mono', textContent: `${r.version} · ${r.date}` });
+      const notes = Object.assign(document.createElement('p'), { textContent: r.notes });
+      li.append(title, notes);
+      return li;
+    }));
+    box.hidden = releases.length === 0;
+  })
+  .catch(() => {}); // the list is optional
 initTerminal();
 
 /* ---------------- Hero globe (Three.js, loaded lazily; the page works without it) ---------------- */
