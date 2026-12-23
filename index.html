@@ -328,6 +328,17 @@ UPDATER_TOKEN=paste-the-token-here</code></pre></div>
 sudo apt-get install -y -o Dpkg::Options::="--force-confold" ./monitor-agent_latest_all.deb
 sudo systemctl restart monitor-agent
 systemctl status monitor-agent --no-pager</code></pre></div>
+          <h3 class="kicker">// Edit Nginx and PHP-FPM configuration</h3>
+          <p class="note">From CS Tool 1.3.0 with agent 1.4.0, a platform administrator can edit these files on a server's page. Each change is tested first and the previous file is put back if it fails. It is off until you turn it on. Writing these files is in effect <b>root access</b> to that server, so enable it only where you need it.</p>
+          <p class="note">On the CS Tool machine, get the current compose file (step 2 above; the dashboard update button does not change it), set this in <code>.env</code>, then run <code>docker compose up -d</code>.</p>
+          <div class="code"><button class="copy" type="button">Copy</button><pre><code>CONFIG_MANAGEMENT_ENABLED=true</code></pre></div>
+          <p class="note">On each monitored server, update the agent as above, make sure <code>/etc/monitor-agent/agent.yaml</code> has these lines,</p>
+          <div class="code"><button class="copy" type="button">Copy</button><pre><code>services:
+  enabled: true</code></pre></div>
+          <p class="note">then allow editing and restart the agent.</p>
+          <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl enable --now monitor-agent-config.socket
+sudo systemctl restart monitor-agent</code></pre></div>
+          <p class="note">To turn it off again: <code>sudo systemctl disable --now monitor-agent-config.socket</code>. The <code>php-fpm</code> test does not catch every <code>php.ini</code> mistake, and a new Nginx site is tested only once you enable it.</p>
         </div>
 
         <p class="warn" role="note"><b>Keep <code>.env</code> private.</b> The admin password is reset to <code>ADMIN_PASSWORD</code> every time the API starts, so change it there. Set <code>tls_verify: true</code> on every agent once you use HTTPS.</p>
