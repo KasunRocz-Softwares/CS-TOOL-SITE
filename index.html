@@ -313,7 +313,15 @@ curl -fsSLO https://qulaxy.com/CS-TOOL-SITE/setup/docker-compose.yml</code></pre
           </ol>
           <div class="code"><button class="copy" type="button">Copy</button><pre><code>docker compose pull
 docker compose up -d</code></pre></div>
-          <p class="note">If you changed <code>docker-compose.yml</code> yourself, copy your changes over from <code>docker-compose.yml.bak</code> before step 3. Monitored servers update separately: see the <b>Onboard a server</b> tab.</p>
+          <p class="note">If you changed <code>docker-compose.yml</code> yourself, copy your changes over from <code>docker-compose.yml.bak</code> before step 3.</p>
+          <h3 class="kicker">// Update the agent on monitored servers</h3>
+          <p class="note">Monitored servers do not update with CS Tool. On each one, check the installed version:</p>
+          <div class="code"><button class="copy" type="button">Copy</button><pre><code>dpkg -s monitor-agent | grep Version</code></pre></div>
+          <p class="note">Then install the latest package and restart the agent. Your <code>agent.yaml</code> is kept; if you are asked about it, keep your version.</p>
+          <div class="code"><button class="copy" type="button">Copy</button><pre><code>curl -fsSLO https://github.com/KasunRocz-Softwares/CS-TOOL-SITE/releases/latest/download/monitor-agent_latest_all.deb
+sudo apt-get install -y ./monitor-agent_latest_all.deb
+sudo systemctl restart monitor-agent
+systemctl status monitor-agent --no-pager</code></pre></div>
           <div id="releases" hidden>
             <h3 class="kicker">// Releases</h3>
             <ul class="endpoints releases"></ul>
