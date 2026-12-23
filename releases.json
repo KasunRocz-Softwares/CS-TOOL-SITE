@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "1.2.0",
+      "date": "2026-12-23",
+      "notes": "- Platform administrators can reload Nginx and PHP-FPM without waiting for a second person.",
+      "images": {
+        "api": "sha256:9e0ee74e718d22c3bacc3ca439723eefcb9e8e6dd01a33bf54bd4dcffbbb1e11",
+        "dashboard": "sha256:fad2d9b6c7e7df4ee60313e8d0256b53f6d88038f6928d619c0ea79df3b7b36a"
+      },
+      "compose_revision": 1
+    },
+    {
       "version": "1.1.0",
       "date": "2026-12-23",
       "notes": "- CS Tool now shows its version and tells platform administrators when a newer release exists.\n- Optional one-click updates, with a database backup first and a return to the previous version if the new one does not start.\n- Server management: approved, verified reloads of Nginx and PHP-FPM. Off by default.",
