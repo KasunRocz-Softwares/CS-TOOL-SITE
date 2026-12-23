@@ -244,6 +244,7 @@
         <div class="start-tabs" role="tablist" aria-label="Setup options">
           <button role="tab" aria-selected="true" aria-controls="tab-docker" id="t-docker" type="button">Docker images</button>
           <button role="tab" aria-selected="false" aria-controls="tab-agent" id="t-agent" type="button" tabindex="-1">Onboard a server</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-update" id="t-update" type="button" tabindex="-1">Update</button>
         </div>
 
         <div class="start-panel" role="tabpanel" id="tab-docker" aria-labelledby="t-docker">
@@ -269,7 +270,7 @@ nano .env   # set ADMIN_PASSWORD</code></pre></div>
             <li><span class="mono">API &amp; agents</span><code>http://localhost:8080/api/v1</code></li>
             <li><span class="mono">Your domain</span><code>SITE_ADDRESS=monitor.example.com</code></li>
           </ul>
-          <p class="note">For a domain with automatic HTTPS, set <code>SITE_ADDRESS</code>, <code>PUBLIC_URL</code> and <code>WEBAUTHN_RP_ID</code> to it and use ports 80 and 443. Update later with <code>docker compose pull &amp;&amp; docker compose up -d</code>.</p>
+          <p class="note">For a domain with automatic HTTPS, set <code>SITE_ADDRESS</code>, <code>PUBLIC_URL</code> and <code>WEBAUTHN_RP_ID</code> to it and use ports 80 and 443. To move to a newer release later, open the <b>Update</b> tab.</p>
 
           <details class="file" open>
             <summary><span>docker-compose.yml</span><a href="setup/docker-compose.yml" download>Download</a></summary>
@@ -295,6 +296,24 @@ sudo apt-get install -y ./monitor-agent_latest_all.deb</code></pre></div>
 sudo systemctl restart monitor-agent
 journalctl -u monitor-agent -f</code></pre></div>
           <p class="note">To update an agent, run the same two install commands again; your <code>agent.yaml</code> is kept. Every package is on the <a href="https://github.com/KasunRocz-Softwares/CS-TOOL-SITE/releases" target="_blank" rel="noopener">releases page</a> with SHA-256 checksums.</p>
+        </div>
+
+        <div class="start-panel" role="tabpanel" id="tab-update" aria-labelledby="t-update" hidden>
+          <ol class="onboard">
+            <li>In your <code>cs-tool</code> folder, back up the database.</li>
+          </ol>
+          <div class="code"><button class="copy" type="button">Copy</button><pre><code>docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' &gt; cs-tool-backup.dump</code></pre></div>
+          <ol class="onboard" start="2" style="counter-reset: s 1">
+            <li>Get the current compose file, which carries new settings. Your <code>.env</code> is not touched.</li>
+          </ol>
+          <div class="code"><button class="copy" type="button">Copy</button><pre><code>cp docker-compose.yml docker-compose.yml.bak
+curl -fsSLO https://qulaxy.com/CS-TOOL-SITE/setup/docker-compose.yml</code></pre></div>
+          <ol class="onboard" start="3" style="counter-reset: s 2">
+            <li>With <code>CS_TOOL_VERSION=latest</code> in <code>.env</code>, download the new images and restart. CS Tool is briefly unavailable.</li>
+          </ol>
+          <div class="code"><button class="copy" type="button">Copy</button><pre><code>docker compose pull
+docker compose up -d</code></pre></div>
+          <p class="note">If you changed <code>docker-compose.yml</code> yourself, copy your changes over from <code>docker-compose.yml.bak</code> before step 3. Monitored servers update separately: see the <b>Onboard a server</b> tab.</p>
         </div>
 
         <p class="warn" role="note"><b>Keep <code>.env</code> private.</b> The admin password is reset to <code>ADMIN_PASSWORD</code> every time the API starts, so change it there. Set <code>tls_verify: true</code> on every agent once you use HTTPS.</p>
